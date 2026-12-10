@@ -1,0 +1,19 @@
+{
+  "name": "나의 사랑 측정기",
+  "short_name": "사랑측정기",
+  "description": "무지개빛 화면에서 질문 5개에 끌리는 색깔을 고르면 사랑 온도와 유형을 측정해 주는 미니 웹앱",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e101a",
+  "theme_color": "#0e101a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
