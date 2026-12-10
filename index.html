@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0e101a" />
+  <meta name="theme-color" content="#ff9ebb" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="사랑측정기" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
@@ -13,10 +13,10 @@
   <title>나의 사랑 측정기</title>
   <style>
     :root {
-      --glass: rgba(14, 16, 26, 0.74);
-      --glass-border: rgba(255, 255, 255, 0.22);
-      --text: #ffffff;
-      --muted: rgba(255, 255, 255, 0.76);
+      --glass: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.96);
+      --text: #1f2937;
+      --muted: #4b5563;
     }
 
     * {
@@ -36,17 +36,17 @@
 
     body {
       background: linear-gradient(
-        125deg,
-        #ff3b6b,
-        #ff8a00,
-        #ffd500,
-        #00d48a,
-        #0099ff,
-        #8c4dff,
-        #ff3b9a
+        130deg,
+        #ff9ebb,
+        #ffc078,
+        #fef08a,
+        #8ce99a,
+        #74c0fc,
+        #d0bfff,
+        #faa2c1
       );
-      background-size: 400% 400%;
-      animation: rainbowFlow 11s ease infinite;
+      background-size: 360% 360%;
+      animation: rainbowFlow 10s ease infinite;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -71,13 +71,13 @@
       background: var(--glass);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--glass-border);
+      border: 1.5px solid var(--glass-border);
       border-radius: 26px;
-      padding: 24px 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      padding: 22px 18px;
+      box-shadow: 0 20px 50px rgba(236, 72, 153, 0.16), 0 8px 24px rgba(0, 0, 0, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .top-bar {
@@ -89,18 +89,19 @@
 
     .tag {
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      padding: 5px 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #be185d;
+      background: linear-gradient(135deg, #fce7f3, #fef3c7);
+      border: 1px solid rgba(244, 114, 182, 0.35);
     }
 
     .step-text {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--muted);
     }
 
@@ -113,13 +114,14 @@
       display: flex;
       justify-content: space-between;
       font-size: 12px;
+      font-weight: 600;
       color: var(--muted);
     }
     .gauge-track {
       width: 100%;
       height: 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 42, 0.08);
       overflow: hidden;
     }
     .gauge-fill {
@@ -142,15 +144,15 @@
     }
     .prompt-title {
       margin: 0;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
       line-height: 1.45;
       letter-spacing: -0.02em;
       word-break: keep-all;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+      color: #111827;
     }
     .prompt-sub {
-      margin: 8px 0 0;
+      margin: 6px 0 0;
       font-size: 13px;
       color: var(--muted);
       word-break: keep-all;
@@ -169,6 +171,7 @@
       line-height: 1.4;
       letter-spacing: -0.02em;
       word-break: keep-all;
+      color: #111827;
     }
     .intro-sub {
       margin: 0;
@@ -182,8 +185,8 @@
       flex-direction: column;
       gap: 10px;
       text-align: left;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(244, 114, 182, 0.22);
       border-radius: 18px;
       padding: 15px 14px;
     }
@@ -193,14 +196,15 @@
       gap: 10px;
       font-size: 13px;
       line-height: 1.5;
-      color: rgba(255, 255, 255, 0.92);
+      color: #374151;
       word-break: keep-all;
     }
     .guide-num {
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.18);
+      background: linear-gradient(135deg, #f472b6, #fb923c);
+      color: #ffffff;
       font-size: 12px;
       font-weight: 800;
       display: inline-flex;
@@ -216,10 +220,10 @@
       padding: 15px 14px;
       font-size: 15px;
       font-weight: 800;
-      color: #0e101a;
-      background: #ffffff;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ec4899, #f59e0b);
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.28);
     }
     .btn-start:active {
       transform: scale(0.98);
@@ -227,34 +231,35 @@
 
     .orbs {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
 
     .orb-btn {
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      border-radius: 18px;
-      padding: 13px 10px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 16px;
+      padding: 10px 9px;
+      background: rgba(255, 255, 255, 0.85);
+      color: #1f2937;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       text-align: left;
       min-width: 0;
-      transition: transform 0.14s ease, background 0.2s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+      transition: transform 0.14s ease, box-shadow 0.2s ease;
     }
     .orb-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.96);
     }
 
     .dot {
-      width: 28px;
-      height: 28px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       flex-shrink: 0;
-      box-shadow: 0 0 18px var(--c), inset 0 2px 6px rgba(255,255,255,0.55);
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 55%, transparent), inset 0 2px 5px rgba(255,255,255,0.65);
       background: var(--c);
       animation: pulseOrb 2.6s ease-in-out infinite;
     }
@@ -307,7 +312,7 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: #101320;
+      background: #ffffff;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -318,6 +323,7 @@
       font-size: 32px;
       font-weight: 800;
       line-height: 1;
+      color: #be185d;
     }
     .score-unit {
       font-size: 11px;
@@ -328,12 +334,13 @@
       margin: 0;
       font-size: 22px;
       font-weight: 800;
+      color: #111827;
     }
     .res-desc {
       margin: 0;
       font-size: 14px;
       line-height: 1.6;
-      color: rgba(255, 255, 255, 0.9);
+      color: #374151;
     }
     .picked-strip {
       display: flex;
@@ -347,7 +354,9 @@
       gap: 6px;
       padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      color: #1f2937;
       font-size: 12px;
       font-weight: 700;
     }
@@ -364,13 +373,13 @@
       gap: 10px;
     }
     .btn-share {
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1.5px solid rgba(236, 72, 153, 0.35);
       border-radius: 16px;
       padding: 14px 10px;
       font-size: 14px;
       font-weight: 800;
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.14);
+      color: #be185d;
+      background: #fdf2f8;
       cursor: pointer;
     }
     .btn-retry {
@@ -379,17 +388,18 @@
       padding: 14px 10px;
       font-size: 14px;
       font-weight: 800;
-      color: #0e101a;
-      background: #ffffff;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ec4899, #f59e0b);
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.25);
     }
     .btn-share:active, .btn-retry:active {
       transform: scale(0.98);
     }
     .toast {
       font-size: 12px;
-      color: #a7f3d0;
+      color: #059669;
+      font-weight: 700;
       min-height: 16px;
     }
   </style>
@@ -497,11 +507,17 @@
 
     const COLORS = [
       { id: "red", name: "루비 레드", feel: "숨기지 않는 열정", hex: "#ff3b5c", score: 20, trait: "passion" },
-      { id: "orange", name: "선셋 오렌지", feel: "두근거리는 설렘", hex: "#ff8c1a", score: 18, trait: "warmth" },
-      { id: "yellow", name: "허니 옐로우", feel: "다정한 웃음", hex: "#ffd426", score: 17, trait: "warmth" },
+      { id: "pink", name: "로즈 핑크", feel: "달콤한 두근거림", hex: "#ff66a3", score: 19, trait: "passion" },
+      { id: "coral", name: "코랄 피치", feel: "포근한 설렘", hex: "#ff7f6e", score: 18, trait: "warmth" },
+      { id: "orange", name: "선셋 오렌지", feel: "따스한 활력", hex: "#ff9429", score: 18, trait: "warmth" },
+      { id: "yellow", name: "허니 옐로우", feel: "해맑은 웃음", hex: "#ffd426", score: 17, trait: "warmth" },
+      { id: "mint", name: "민트 브리즈", feel: "상쾌한 바람", hex: "#2dd4bf", score: 18, trait: "peace" },
       { id: "green", name: "에메랄드 그린", feel: "편안한 안식처", hex: "#10d981", score: 18, trait: "peace" },
-      { id: "blue", name: "사파이어 블루", feel: "변치 않는 신뢰", hex: "#2ea3ff", score: 19, trait: "depth" },
-      { id: "violet", name: "아메시스트 퍼플", feel: "말 너머의 깊이", hex: "#9b5cff", score: 20, trait: "depth" }
+      { id: "sky", name: "스카이 블루", feel: "투명한 진심", hex: "#38bdf8", score: 19, trait: "peace" },
+      { id: "blue", name: "사파이어 블루", feel: "변치 않는 신뢰", hex: "#3b82f6", score: 19, trait: "depth" },
+      { id: "indigo", name: "미드나잇 블루", feel: "묵직한 믿음", hex: "#6366f1", score: 20, trait: "depth" },
+      { id: "violet", name: "아메시스트 퍼플", feel: "말 너머의 깊이", hex: "#9b5cff", score: 20, trait: "depth" },
+      { id: "lavender", name: "라벤더 라일락", feel: "은은한 여운", hex: "#d977ff", score: 19, trait: "passion" }
     ];
 
     let step = 0;
