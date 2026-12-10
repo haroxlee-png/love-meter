@@ -364,13 +364,38 @@
   </div>
 
   <script>
-    const PROMPTS = [
+    const QUESTION_POOL = [
       "비 오는 날 우산이 하나뿐일 때,\n문득 떠오르는 색은?",
       "소중한 사람과 마주 앉은 저녁,\n그 사이의 공기를 채우는 색은?",
       "말없이 손을 잡았을 때\n가슴속에 번지는 온도의 색은?",
       "오랜 시간이 흘러도\n바래지 않길 바라는 약속의 색은?",
-      "지금 이 순간, 내 안의 사랑이\n가장 닮아 있는 빛은?"
+      "지금 이 순간, 내 안의 사랑이\n가장 닮아 있는 빛은?",
+      "늦은 밤 집에 들어가는 길,\n불 켜진 창문을 보며 떠올리는 색은?",
+      "아무 이유 없이 그 사람 생각이\n툭 하고 올라올 때의 색은?",
+      "가장 행복했던 여행지에서의 오후를\n한 가지 색으로 칠한다면?",
+      "다투고 난 뒤 먼저 미안하다고\n손 내미는 순간의 색은?",
+      "생애 가장 설레던 고백의 장면을\n필름으로 인화한다면 어떤 색일까요?",
+      "10년 뒤에도 나란히 걸을\n두 사람의 뒷모습에 어울리는 색은?",
+      "그 사람이 크게 웃을 때\n주변으로 퍼져 나가는 색은?",
+      "지치고 힘든 하루 끝에\n기대고 싶은 어깨의 색은?",
+      "말로 다 못 할 고마움을\n꽃다발로 건넨다면 어떤 색일까요?",
+      "처음 그 사람을 눈여겨봤던 날,\n심장에 찍힌 첫인상의 색은?",
+      "우리 둘만의 비밀 아지트를 만든다면\n조명은 무슨 색으로 켤까요?",
+      "계절이 바뀌어도 내 마음속에서\n절대 식지 않는 온기의 색은?",
+      "그 사람에게 가장 먼저 들려주고 싶은\n노래의 분위기는 무슨 색인가요?",
+      "눈을 감고 '사랑'이라는 단어를\n떠올렸을 때 가장 먼저 번지는 색은?",
+      "오늘 밤, 사랑하는 이의 꿈속에\n조용히 놓아두고 싶은 색은?"
     ];
+
+    let PROMPTS = [];
+    function pickRandomPrompts() {
+      const copy = [...QUESTION_POOL];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      PROMPTS = copy.slice(0, 5);
+    }
 
     const COLORS = [
       { id: "red", name: "루비 레드", feel: "숨기지 않는 열정", hex: "#ff3b5c", score: 20, trait: "passion" },
@@ -492,12 +517,14 @@
     function resetQuiz() {
       step = 0;
       picks = [];
+      pickRandomPrompts();
       el("resultView").classList.remove("show");
       el("quizView").style.display = "block";
       renderStep();
     }
 
     el("retryBtn").addEventListener("click", resetQuiz);
+    pickRandomPrompts();
     renderStep();
   </script>
 </body>
