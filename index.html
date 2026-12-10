@@ -146,31 +146,103 @@
       font-weight: 800;
       line-height: 1.45;
       letter-spacing: -0.02em;
+      word-break: keep-all;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
     }
     .prompt-sub {
       margin: 8px 0 0;
       font-size: 13px;
       color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .intro-view {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+    }
+    .intro-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+    .intro-sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 15px 14px;
+    }
+    .guide-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+      word-break: keep-all;
+    }
+    .guide-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .btn-start {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0e101a;
+      background: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+    .btn-start:active {
+      transform: scale(0.98);
     }
 
     .orbs {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 11px;
+      gap: 9px;
     }
 
     .orb-btn {
       border: 1px solid rgba(255, 255, 255, 0.26);
       border-radius: 18px;
-      padding: 15px 12px;
+      padding: 13px 10px;
       background: rgba(255, 255, 255, 0.08);
       color: #fff;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 9px;
       text-align: left;
+      min-width: 0;
       transition: transform 0.14s ease, background 0.2s ease;
     }
     .orb-btn:active {
@@ -178,8 +250,8 @@
     }
 
     .dot {
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       flex-shrink: 0;
       box-shadow: 0 0 18px var(--c), inset 0 2px 6px rgba(255,255,255,0.55);
@@ -198,12 +270,16 @@
       min-width: 0;
     }
     .orb-name {
-      font-size: 14.5px;
+      font-size: clamp(12.5px, 3.4vw, 14.5px);
       font-weight: 800;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
     }
     .orb-feel {
-      font-size: 11.5px;
+      font-size: clamp(10.5px, 2.8vw, 11.5px);
       color: var(--muted);
+      white-space: nowrap;
+      letter-spacing: -0.01em;
     }
 
     .result-view {
@@ -323,10 +399,32 @@
     <div class="card">
       <div class="top-bar">
         <span class="tag">🌈 나의 사랑 측정기</span>
-        <span class="step-text" id="stepText">1 / 5</span>
+        <span class="step-text" id="stepText">GUIDE</span>
       </div>
 
-      <div class="gauge-wrap">
+      <div class="intro-view" id="introView">
+        <div>
+          <h1 class="intro-title">지금 내 마음의 온도는<br>몇 도일까요?</h1>
+          <p class="intro-sub">무지개빛 직관으로 읽는 나만의 사랑 색깔 테스트</p>
+        </div>
+        <div class="guide-list">
+          <div class="guide-item">
+            <span class="guide-num">1</span>
+            <span><strong>매번 새로운 5가지 질문</strong> — 20개의 질문 중 매번 다른 5가지가 무작위로 나옵니다.</span>
+          </div>
+          <div class="guide-item">
+            <span class="guide-num">2</span>
+            <span><strong>고민 말고 직관으로</strong> — 문장을 읽고 가장 먼저 끌리는 색깔을 바로 눌러 보세요.</span>
+          </div>
+          <div class="guide-item">
+            <span class="guide-num">3</span>
+            <span><strong>사랑 온도 확인 &amp; 공유</strong> — 5번 고르면 사랑 온도(°C)와 유형이 나오고, 카톡으로 보낼 수 있어요.</span>
+          </div>
+        </div>
+        <button class="btn-start" id="startBtn">✨ 측정 시작하기</button>
+      </div>
+
+      <div class="gauge-wrap" id="gaugeWrap" style="display:none;">
         <div class="gauge-head">
           <span>마음의 무지개 게이지</span>
           <span id="gaugePct">0%</span>
@@ -336,7 +434,7 @@
         </div>
       </div>
 
-      <div id="quizView">
+      <div id="quizView" style="display:none;">
         <div class="prompt-box">
           <h2 class="prompt-title" id="promptTitle"></h2>
           <p class="prompt-sub">지금 가장 먼저 끌리는 색깔을 눌러 보세요</p>
@@ -514,18 +612,19 @@
       }
     });
 
-    function resetQuiz() {
+    function startQuiz() {
       step = 0;
       picks = [];
       pickRandomPrompts();
+      el("introView").style.display = "none";
       el("resultView").classList.remove("show");
+      el("gaugeWrap").style.display = "flex";
       el("quizView").style.display = "block";
       renderStep();
     }
 
-    el("retryBtn").addEventListener("click", resetQuiz);
-    pickRandomPrompts();
-    renderStep();
+    el("startBtn").addEventListener("click", startQuiz);
+    el("retryBtn").addEventListener("click", startQuiz);
   </script>
 </body>
 </html>
